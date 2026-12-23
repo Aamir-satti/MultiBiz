@@ -8,4 +8,4 @@ datasource db {
 }
 
 // Phase 1 intentionally contains no business tables.
-// Tenant-aware schema will be introduced in Phase 2 with reviewed migrations.
+// Tenant-aware models and migrations will be introduced in Phase 2.
