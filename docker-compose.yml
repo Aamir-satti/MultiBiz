@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: multibiz-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: multibiz
+      POSTGRES_PASSWORD: multibiz_dev_password
+      POSTGRES_DB: multibiz
+    ports:
+      - "5432:5432"
+    volumes:
+      - multibiz_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U multibiz -d multibiz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  multibiz_postgres_data:
